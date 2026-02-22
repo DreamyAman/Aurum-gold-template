@@ -1,0 +1,32 @@
+@import 'variables';
+
+@for $i from 1 through 16 {
+    .ag-fs-#{$i} {
+        font-size: $base-fs * $i;
+    }
+}
+
+@for $i from 1 through 9 {
+    .fw-#{$i * 100} {
+        font-weight: $base-fw * $i;
+    }
+}
+
+@each $name, $color in $colors-list {
+    .color-#{$name} {
+        color: $color;
+    }
+    .bg-color-#{$name} {
+        background-color: $color;
+    }
+    .border-color-#{$name} {
+        border: 2px solid;
+        border-color: $color;
+    }
+}
+
+@for $i from 1 through 6 {
+    .heading-h#{$i} {
+        font-size: $base-heading-fs * (7 - $i);
+    }
+}

@@ -1,0 +1,41 @@
+const HtmlWebpackPlugin = require('html-webpack-plugin');
+const path = require('path');
+const MiniCssExtractPlugin = require('mini-css-extract-plugin');
+const { watch } = require('fs');
+
+module.exports = {
+    entry: "./src/index.js",
+    output: {
+        filename: "bundel.js",
+        path:path.resolve(__dirname,"dist"),
+        clean: true
+    },
+    module: {
+        rules :[
+            {test:/\.scss$/i,use: [MiniCssExtractPlugin.loader, 'css-loader', 'sass-loader']},
+            {test:/\.html$/i,use: "html-loader"},
+            {test: /\.(png|svg|jpg|jpeg|gif)$/i,type: 'asset/resource'}]
+    },
+    mode: "development",
+
+    devtool: 'source-map',
+    
+    devServer: {
+    static: {
+      directory: path.resolve(__dirname, 'dist'),
+    },
+    port: 3000,
+    open: true,
+    hot: true,
+    },
+
+    plugins: [
+    new HtmlWebpackPlugin({
+      template: './src/index.html' 
+    }),
+
+    new MiniCssExtractPlugin({
+      filename: 'style.css'
+    })
+  ]
+}

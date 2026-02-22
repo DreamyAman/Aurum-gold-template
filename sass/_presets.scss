@@ -1,0 +1,82 @@
+@import 'variables';
+
+@mixin btn-base {
+    border-radius: 2px;
+    padding: 0.75em 2em;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: 0.3s ease-in-out;
+    cursor: pointer;
+    border: 1px solid transparent;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+}
+
+@mixin primary-btn {
+    @include btn-base();
+    color: #0a0a0a;
+    background-color: #d4af37;
+    
+    &:hover {
+       background-color: #f2c94c; 
+    }
+    &:active {
+        transform: translateY(2px);
+    }
+}
+
+.btn-primary {
+    @include primary-btn();
+}
+
+@mixin outline-btn {
+    @include btn-base();
+    color: #d4af37;
+    background-color: transparent;
+    border-color: #d4af37;
+    
+    &:hover {
+       background-color: #d4af37; 
+       color: #0a0a0a;
+    }
+    &:active {
+        transform: translateY(2px);
+    }
+}
+
+.btn-outline {
+    @include outline-btn();
+}
+
+@mixin row-center-flex {
+   display: flex;
+   justify-content: center;
+   align-items: center;
+}
+
+
+.row-items-center {
+    @include row-center-flex();
+}
+
+@mixin row-space-between {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.row-space-between {
+    @include row-space-between();
+}
+
+@mixin col-center-flex {
+   display: flex;
+   flex-direction: column;
+   justify-content: center;
+   align-items: center;
+}
+
+.col-items-center {
+    @include col-center-flex();
+}
